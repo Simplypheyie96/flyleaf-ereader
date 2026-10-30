@@ -3126,6 +3126,17 @@ body::before{
 .unlock-modal .export-format:disabled, .unlock-modal .export-alt:disabled{ opacity:.55; }
 .unlock-modal a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
 .unlock-thanks{ margin:0; font-family:var(--sans); font-size:13px; line-height:1.5; color:var(--ink); }
+.unlock-title{ margin:0 0 2px; font-family:"Literata",Georgia,serif; font-weight:400; font-size:22px; line-height:1.2; color:var(--ink); }
+.unlock-modal .export-do:disabled{ opacity:.55; }
+.unlock-modal .export-acts > .export-alt{ flex:1 1 auto; }
+/* Free beside Unlock: the rows the purchase changes are set in ink. */
+.unlock-table{ width:100%; border-collapse:collapse; font-family:var(--sans); font-size:12.5px; }
+.unlock-table th, .unlock-table td{ padding:9px 0; border-bottom:1px solid var(--rule); text-align:start; font-weight:400; color:var(--ink-soft); }
+.unlock-table thead th{ padding-top:0; font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; }
+.unlock-table td{ width:22%; padding-left:8px; }
+.unlock-table tr[data-adds] th, .unlock-table tr[data-adds] td:last-child{ color:var(--ink); }
+.unlock-table tr[data-adds] td:last-child{ font-weight:600; }
+.unlock-table tbody tr:last-child > *{ border-bottom:0; }
 .unlock-modal .unlock-tips{ display:grid; grid-template-columns:repeat(3, 1fr); }
 .unlock-tips .export-format{ flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; }
 .unlock-tips .export-format-note{ flex:none; }

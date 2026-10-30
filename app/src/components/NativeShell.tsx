@@ -24,7 +24,16 @@ export function NativeShell() {
   return open ? <UnlockSheet onClose={() => setOpen(false)} /> : null
 }
 
-const UNLOCK = { name: 'Unlock', note: 'Page stocks, themes, marks export and sync.' }
+/* What stays free beside what the Unlock adds, so nobody wonders what they
+   would lose by not buying. Rows that differ are set in ink. */
+const ROWS: [string, string, string][] = [
+  ['Any EPUB or PDF you own', 'Yes', 'Yes'],
+  ['Highlights, notes, bookmarks', 'Yes', 'Yes'],
+  ['Page stocks', 'Day', 'All seven'],
+  ['Themes', 'System', 'All five'],
+  ['Export your marks', '—', 'Yes'],
+  ['Sync between devices', '—', 'Yes'],
+]
 const TIER: Record<Tip, string> = { tip1: 'Small tip', tip2: 'Kind tip', tip3: 'Generous tip' }
 
 function UnlockSheet({ onClose }: { onClose: () => void }) {
@@ -85,8 +94,8 @@ function UnlockSheet({ onClose }: { onClose: () => void }) {
       }}
     >
       <div className="unlock-card">
-        <h2 className="export-head" id="unlock-head">
-          {done ? 'Unlocked' : 'One purchase, yours for good'}
+        <h2 className="unlock-title" id="unlock-head">
+          {done ? 'Unlocked' : 'What the Unlock adds'}
         </h2>
         {done ? (
           <>
@@ -116,22 +125,38 @@ function UnlockSheet({ onClose }: { onClose: () => void }) {
             </div>
           </>
         ) : (
-          <div className="export-formats">
+          <>
+            <table className="unlock-table">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">Feature</span>
+                  </th>
+                  <th scope="col">Free</th>
+                  <th scope="col">Unlock</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map(([f, a, b]) => (
+                  <tr key={f} data-adds={a !== b || undefined}>
+                    <th scope="row">{f}</th>
+                    <td>{a}</td>
+                    <td>{b}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
             <button
               type="button"
-              className="export-format"
+              className="export-do"
               disabled={!!busy}
               onClick={() =>
                 void run('unlock', unlock, 'The purchase is waiting on approval. It opens up once it goes through.')
               }
             >
-              <span className="export-format-name">
-                {UNLOCK.name}
-                {price.unlock ? ` · ${price.unlock}` : ''}
-              </span>
-              <span className="export-format-note">{busy === 'unlock' ? `Opening ${STORE}…` : UNLOCK.note}</span>
+              {busy === 'unlock' ? `Opening ${STORE}…` : `Unlock${price.unlock ? ` · ${price.unlock}` : ''}`}
             </button>
-          </div>
+          </>
         )}
         <div className="export-acts">
           {!done && (
@@ -152,6 +177,7 @@ function UnlockSheet({ onClose }: { onClose: () => void }) {
           {said}
         </p>
         <p className="export-said">
+          {!done && 'Once, for good. No subscription. '}
           <Link to="/terms" onClick={onClose}>
             Terms of Use
           </Link>{' '}
