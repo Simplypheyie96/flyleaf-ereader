@@ -107,7 +107,10 @@ const OURS = Object.values(PRODUCTS) as string[]
 /** What the server checks: the App Store's signed transaction, or Google
     Play's purchase token and product. */
 export type Receipt = { jws: string } | { token: string; product: string }
-type Tx = { jwsRepresentation?: string; purchaseToken?: string; productIdentifier: string; purchaseState?: string }
+type Tx = { jwsRepresentation?: string; purchaseToken?: string; productIdentifier: string; purchaseState?: string; revocationDate?: string }
+/* iOS lists a refunded purchase too, with a revocation date; Android drops it
+   or marks it not purchased. Either way it unlocks nothing. */
+const valid = (t: Tx) => androidApp ? t.purchaseState === undefined || t.purchaseState === '1' : !t.revocationDate
 const receipt = (t: Tx): Receipt | null => androidApp
   ? t.purchaseToken ? { token: t.purchaseToken, product: t.productIdentifier } : null
   : t.jwsRepresentation ? { jws: t.jwsRepresentation } : null
@@ -136,7 +139,7 @@ export async function buy(p: Product): Promise<Receipt | null> {
     // Already owned, or bought despite the error: the store's own record decides.
     if (!cancelled(e)) {
       const { purchases } = await NativePurchases.getPurchases(androidApp ? { productType: PURCHASE_TYPE.INAPP } : {}).catch(() => ({ purchases: [] as Tx[] }))
-      const had = purchases.find((t) => t.productIdentifier === PRODUCTS[p])
+      const had = purchases.find((t) => t.productIdentifier === PRODUCTS[p] && valid(t))
       if (had) return receipt(had)
     }
     throw e
@@ -148,7 +151,7 @@ export async function owned(): Promise<Receipt[]> {
   const { NativePurchases, PURCHASE_TYPE } = await plugin()
   const { purchases } = await NativePurchases.getPurchases(androidApp ? { productType: PURCHASE_TYPE.INAPP } : {})
   return purchases
-    .filter((t) => OURS.includes(t.productIdentifier) && (!androidApp || t.purchaseState === undefined || t.purchaseState === '1'))
+    .filter((t) => OURS.includes(t.productIdentifier) && valid(t))
     .map(receipt)
     .filter((r) => r !== null)
 }
