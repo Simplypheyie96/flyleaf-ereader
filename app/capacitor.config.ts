@@ -8,6 +8,8 @@ const config: CapacitorConfig = {
   appName: 'Octavo',
   webDir: 'dist',
   ios: { contentInset: 'never' },
+  // Google and Apple sign-in only: leaving Facebook out keeps its SDK (and the advertising ID permission) out of the Android app.
+  plugins: { SocialLogin: { providers: { google: true, apple: true, facebook: false, twitter: false } } },
 }
 
 export default config
