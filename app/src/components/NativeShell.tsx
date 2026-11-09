@@ -27,7 +27,8 @@ export function NativeShell() {
 /* What stays free beside what the Unlock adds, so nobody wonders what they
    would lose by not buying. Rows that differ are set in ink. */
 const ROWS: [string, string, string][] = [
-  ['Any EPUB or PDF you own', 'Yes', 'Yes'],
+  ['Your own books', 'One', 'Every one'],
+  ['EPUB and PDF, no DRM', 'Yes', 'Yes'],
   ['Highlights, notes, bookmarks', 'Yes', 'Yes'],
   ['Page stocks', 'Day', 'All seven'],
   ['Themes', 'System', 'All five'],

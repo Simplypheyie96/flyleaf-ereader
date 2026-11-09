@@ -3,6 +3,7 @@ import type { Book, BookFile, Format } from '../types'
 import { plainText, readMeta, titleFromName } from './meta'
 import { MIME, sniff } from './sniff'
 import { warmPdfData } from '../reader/pdf/warm'
+import { askOpen, roomForBook } from '../unlock'
 
 /* Import. One function, one path, every entry point.
 
@@ -14,6 +15,8 @@ export type ImportResult =
   | { ok: true; book: Book; duplicate: boolean }
   | { ok: false; reason: 'drm'; name: string }
   | { ok: false; reason: 'unsupported'; name: string; what: string }
+  /** store apps, before the unlock: the free shelf is full. The sheet is already open. */
+  | { ok: false; reason: 'locked'; name: string }
 
 export type ImportOptions = {
   /** a fixed id, for the included books. Everything else gets a UUID. */
@@ -80,6 +83,15 @@ export async function importFile(file: File, options: ImportOptions = {}): Promi
     )
     .first()
   if (existing) return { ok: true, book: existing, duplicate: true }
+
+  /* Store apps: the free reader holds FREE_BOOKS books of the reader's own
+     (the included ones don't count). Past that a new book asks for the unlock;
+     a book already on the shelf, above, always opens. Off the store build
+     __STORE__ is false and this folds away. */
+  if (__STORE__ && !options.seeded && !(await roomForBook())) {
+    askOpen()
+    return { ok: false, reason: 'locked', name: file.name }
+  }
 
   const meta = await readMeta(file, sniffed.format)
   /* An EPUB whose encryption.xml turned out to hold an encrypted chapter

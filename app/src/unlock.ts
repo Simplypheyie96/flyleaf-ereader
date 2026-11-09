@@ -61,6 +61,17 @@ export function locked(): boolean {
   return true
 }
 
+/** How many of the reader's own books the free reader holds. The included
+    books don't count, and nothing already on the shelf is ever taken away. */
+export const FREE_BOOKS = 1
+
+/** May one more book of the reader's own go on the shelf? */
+export async function roomForBook(): Promise<boolean> {
+  if (!GATED || held) return true
+  const { db } = await import('./db')
+  return (await db.books.filter((b) => !b.seeded).count()) < FREE_BOOKS
+}
+
 /** Opens the sheet whether or not the unlock is held: after it, the sheet
     offers tips. */
 export const askOpen = () => window.dispatchEvent(new Event(OPEN))

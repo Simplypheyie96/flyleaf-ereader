@@ -248,6 +248,8 @@ export function OpenBook() {
                     <span className="ui-p ui-p--soft">
                       {result.reason === 'link'
                         ? `Nothing to read here — ${result.what}`
+                        : result.reason === 'locked'
+                        ? 'The free reader holds one book of your own. Unlock to add more; the books you have stay.'
                         : result.reason === 'drm'
                         ? 'This file is DRM-protected, so its text is encrypted and no reader can open it without the shop’s key. Flyleaf eReader does not support DRM and never will. A DRM-free copy of the same book will open.'
                         : `Flyleaf eReader does not read ${result.what}. Reflowable books and PDFs only — EPUB, MOBI, AZW3, FB2, TXT, Markdown, HTML, PDF.`}

@@ -7,6 +7,7 @@ The web build is unchanged. Every native path is behind the `__STORE__` build co
 
 | | Free | Unlock ($4.99) or Supporter ($9.99) |
 |---|---|---|
+| Books of your own on the shelf (the included ones don't count) | 1 | every one |
 | Reading EPUB and PDF, positions, highlights, backup export | yes | yes |
 | Marks export (notes), page stocks other than Day, themes other than System | | yes |
 | Sync through the Flyleaf account (1 GB) | | yes |
