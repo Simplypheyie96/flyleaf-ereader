@@ -60,6 +60,7 @@ import { PdfView } from '../reader/pdf/PdfView'
 import type { PdfFound, PdfLocation, PdfPaintMark, PdfViewHandle } from '../reader/pdf/PdfView'
 import { getPage, openPdf, pageText, PdfRefused, searchPage } from '../reader/pdf/engine'
 import type { PdfDoc, PdfOutlineItem } from '../reader/pdf/engine'
+import { useReadingSession } from '../review'
 
 /** The owned range's two ends, in the stage's coordinates — the same frame of
     reference as the menu's anchor. The text layer is in this document, so the
@@ -113,6 +114,7 @@ const missing = (row: boolean) =>
         : 'That book is not in this library any more.'
 
 export function PdfReader() {
+    useReadingSession()
     const { id } = useParams<{ id: string }>()
     const navigate = useNavigate()
     const settings = useSettings()

@@ -50,6 +50,7 @@ import {
     removeBookmark, setNote, setTint, sortByPosition, withinPage,
 } from '../reader/marks'
 import type { MarkPaint } from '../reader/marks'
+import { useReadingSession } from '../review'
 
 /** Two columns above this, one below it — SPEC.md § 4. A phone is never two
     columns and a desktop always is; the number is where a single column stops
@@ -189,6 +190,7 @@ const missing = (row: boolean) =>
         : 'That book is not in this library any more.'
 
 export function Reader() {
+    useReadingSession()
     const { id } = useParams<{ id: string }>()
     const navigate = useNavigate()
     const settings = useSettings()
