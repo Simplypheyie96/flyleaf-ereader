@@ -120,7 +120,7 @@ export function Home() {
           <p className="app-sub">{greeting(feed)}</p>
         </header>
 
-        <InstallStrip />
+        {!__STORE__ && <InstallStrip />}
 
         {reading.length === 0 && fresh.length === 0 ? (
           <div className="empty">

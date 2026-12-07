@@ -44,20 +44,23 @@ export function isIOS(): boolean {
   return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
 }
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  /* preventDefault stops Chrome's own mini-infobar — the trade being that we
-     take responsibility for offering the install ourselves, in Settings and on
-     the empty Library, rather than letting the browser pick the moment. */
-  e.preventDefault()
-  deferred = e as InstallPrompt
-  announce()
-})
+/* web only: the store apps install from the store */
+if (!__STORE__) {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    /* preventDefault stops Chrome's own mini-infobar — the trade being that we
+       take responsibility for offering the install ourselves, in Settings and on
+       the empty Library, rather than letting the browser pick the moment. */
+    e.preventDefault()
+    deferred = e as InstallPrompt
+    announce()
+  })
 
-window.addEventListener('appinstalled', () => {
-  deferred = null
-  installed = true
-  announce()
-})
+  window.addEventListener('appinstalled', () => {
+    deferred = null
+    installed = true
+    announce()
+  })
+}
 
 /** Show the browser's install dialog. Resolves once the reader has answered. */
 export async function promptInstall(): Promise<'accepted' | 'dismissed' | 'unavailable'> {

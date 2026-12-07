@@ -10,7 +10,11 @@
 type Cap = { isNativePlatform?: () => boolean; getPlatform?: () => string; convertFileSrc?: (url: string) => string }
 const cap = (globalThis as { Capacitor?: Cap }).Capacitor
 
-export const nativeApp = __STORE__ && !!cap?.isNativePlatform?.()
+/* A store build runs only inside the apps, so nativeApp is the build constant
+   there: the bundler then deletes every web-only branch (Paystack tips, install
+   prompts, web sign-in, Drive, the Flyleaf web apps) instead of shipping it
+   hidden (App Review 5.6). */
+export const nativeApp = __STORE__
 export const iosApp = nativeApp && cap?.getPlatform?.() === 'ios'
 export const androidApp = nativeApp && cap?.getPlatform?.() === 'android'
 export const STORE = androidApp ? 'Google Play' : 'the App Store'

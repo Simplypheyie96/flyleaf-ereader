@@ -72,7 +72,7 @@ export function SyncPanel() {
   const [on, setOn] = useState(optedIn())
   const [who, setWho] = useState(account())
   const [at, setAt] = useState(lastSync())
-  const [drive, setDrive] = useState(usedDrive())
+  const [drive, setDrive] = useState(!__STORE__ && usedDrive())
   const [full, setFull] = useState(storageFull())
   const [big, setBig] = useState<string[]>([])
   const [busy, setBusy] = useState('')
@@ -94,7 +94,7 @@ export function SyncPanel() {
     setOn(optedIn())
     setWho(account())
     setAt(lastSync())
-    setDrive(usedDrive())
+    setDrive(!__STORE__ && usedDrive())
     setFull(storageFull())
   }, [])
 
@@ -113,7 +113,7 @@ export function SyncPanel() {
      it: Safari only lets a popup open from within the gesture that asked. Only
      for a device that used Drive — nobody else will ever open that window. */
   useEffect(() => {
-    if (SYNC_AVAILABLE && drive) warmUp()
+    if (!__STORE__ && SYNC_AVAILABLE && drive) warmUp()
   }, [drive])
 
   /* The books that cannot go up, named, so a shelf row with no file on the

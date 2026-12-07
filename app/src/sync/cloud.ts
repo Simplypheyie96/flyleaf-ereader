@@ -95,6 +95,7 @@ export async function call(path: string, init: RequestInit = {}): Promise<Respon
 /** Google's own button, drawn into `el`. Its press opens Google's chooser; the
     answer is exchanged for a Flyleaf session before `done` hears about it. */
 export async function googleButton(el: HTMLElement, done: (email: string) => void, fail: (message: string) => void) {
+  if (__STORE__) return   // web only: the store apps sign in natively (native.ts)
   await loadScript()
   const gis = window.google?.accounts?.id
   if (!gis) throw new Error('Could not reach Google. Check your connection and try again.')

@@ -480,6 +480,7 @@ async function forget(remove: () => Promise<void>): Promise<void> {
 
     Returns what came in, or null when that Drive held no library. */
 export async function fromDrive(): Promise<{ rows: number; files: number } | null> {
+  if (__STORE__) return null   // web only: the store apps never had a Drive copy
   await signIn()
   const token = await silentToken()
   const folder = await listFolder(token)
@@ -525,6 +526,7 @@ export async function fromDrive(): Promise<{ rows: number; files: number } | nul
     here, so the offer to bring it in goes away. `ours` and not everything in
     the folder: a sibling app's backup is never this app's to delete. */
 export async function forgetDrive(): Promise<number> {
+  if (__STORE__) return 0
   await signIn()
   const count = await dropAll(await silentToken(), ours)
   await driveSignOut()
