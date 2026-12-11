@@ -151,6 +151,7 @@ export function PrivacyPage() {
               , which records ordinary request information as any host does.
               Signing out stops it.
             </dd>
+            {!__STORE__ && (<>
             <dt>The old Google Drive copy — only if you press it</dt>
             <dd>
               An older version synced through a hidden folder in your own Google
@@ -158,6 +159,7 @@ export function PrivacyPage() {
               remove it from Drive; either asks Google for permission to that one
               hidden folder only, and only when you press it.
             </dd>
+            </>)}
             {nativeApp ? (<>
             <dt>If you buy the Unlock</dt>
             <dd>
@@ -203,9 +205,8 @@ export function PrivacyPage() {
             <dd>
               "Remove my library from Flyleaf" in Settings deletes your library
               and every book file from Flyleaf's servers, and signs the device
-              out. It never touches the library on this device. "Remove the
-              Google Drive copy", shown only if you used the older Drive sync,
-              deletes only the files that version put in its hidden folder.
+              out. It never touches the library on this device.
+              {!__STORE__ && ' "Remove the Google Drive copy", shown only if you used the older Drive sync, deletes only the files that version put in its hidden folder.'}
             </dd>
             <dt>Delete your Flyleaf account</dt>
             <dd>

@@ -235,6 +235,7 @@ export function SyncPanel() {
   }
 
   const bringDrive = async () => {
+    if (__STORE__) return
     setBusy('drive')
     setErr('')
     setMsg('')
@@ -256,6 +257,7 @@ export function SyncPanel() {
   }
 
   const dropDrive = async () => {
+    if (__STORE__) return
     setBusy('drive')
     try {
       const n = await forgetDrive()
@@ -467,7 +469,8 @@ export function SyncPanel() {
         </div>
       )}
 
-      {drive && !asking && (
+      {/* The old Drive copy was a web feature: the store apps never had it, so they don't carry its screen. */}
+      {!__STORE__ && drive && !asking && (
         /* ONLY FOR A DEVICE THAT SYNCED THROUGH DRIVE BEFORE, and only until
            the old copy is removed. Nothing moves until it is pressed. */
         <div className="set-rows">

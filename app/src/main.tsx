@@ -44,7 +44,8 @@ createRoot(document.getElementById('root')!).render(
         audit's own server — `/_vercel/insights/script.js` is a 404 in the
         console of every screen, and a console the audit reads for errors
         has to be quiet to mean anything. */}
-    {ANALYTICS_HOST.test(location.hostname) && (
+    {/* Never in the store apps: there it is removed at build time, not switched off by the host name. */}
+    {!__STORE__ && ANALYTICS_HOST.test(location.hostname) && (
       <Analytics
         beforeSend={(e) => ({
           ...e,
