@@ -239,8 +239,8 @@ export function Library() {
             <Mark size={56} />
             <h2>No books yet</h2>
             <p>
-              Open a book file and it stays here — on this device, in this browser,
-              with no account and nothing uploaded.
+              Open a book file and it stays here on this device. No account
+              needed, and nothing is uploaded unless you sign in to sync.
             </p>
             <Link className="btn" to="/open">Open a book</Link>
             {dismissed > 0 && (
