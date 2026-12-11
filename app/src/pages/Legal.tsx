@@ -126,6 +126,7 @@ export function PrivacyPage() {
             and the store apps never send it.
           </p>
           <dl className="fine">
+            {!__STORE__ && (<>
             <dt>The page-view count — website only</dt>
             <dd>
               Each page you open sends Vercel one measurement, described in full
@@ -134,6 +135,7 @@ export function PrivacyPage() {
               or your browser's Do Not Track setting will stop it, and the app
               works exactly the same either way, offline included.
             </dd>
+            </>)}
             <dt>Syncing — only if you sign in</dt>
             <dd>
               Google or Apple signs you in, under{' '}
