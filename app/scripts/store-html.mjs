@@ -8,7 +8,7 @@ if (!name) throw new Error('store-html: pass the store app name')
 const web = [
   /<link rel="canonical"[^>]*>\s*/g, /<link rel="manifest"[^>]*>\s*/g, /<link rel="apple-touch-startup-image"[^>]*>\s*/g,
   /<meta property="og:[^>]*>\s*/g, /<meta name="twitter:[^>]*>\s*/g, /<meta name="(apple-mobile-web-app-[a-z-]+|mobile-web-app-capable|application-name|google-site-verification|msvalidate\.01|yandex-verification|robots|keywords)"[^>]*>\s*/g,
-  /<meta name="description"[^>]*>\s*/g, /<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g,
+  /<meta name="description"[^>]*>\s*/g, /<script>\s*if \(location\.hostname ===[\s\S]*?<\/script>\s*/g,   // website-only analytics /<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g,
 ]
 let html = readFileSync('dist/index.html', 'utf8')
 for (const re of web) html = html.replace(re, '')
