@@ -76,6 +76,7 @@ export function PrivacyPage() {
               installed app, deletes all of it — so export a backup from Settings
               first if you would miss it.
             </dd>
+            {!__STORE__ && (<>
             <dt>What is counted, and what is not</dt>
             <dd>
               On the website, Vercel, which hosts it, counts page views: a visit, the page
@@ -88,6 +89,7 @@ export function PrivacyPage() {
               script on the page, and nothing about your library is ever part
               of the count. The App Store and Google Play apps send no count at all.
             </dd>
+            </>)}
             <dt>If you sign in to sync</dt>
             <dd>
               Your shelf, your highlights, notes and bookmarks, your place in each
