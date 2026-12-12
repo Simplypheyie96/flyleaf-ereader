@@ -101,10 +101,9 @@ export async function appleCode(): Promise<string> {
 
 /* ── Purchases ─────────────────────────────────────────────────────────── */
 
-/* Unlock is a non-consumable. Supporter is no longer sold (tips replaced it), but
-   whoever bought it keeps the unlock. Owned purchases stay with the store account,
-   so restore works signed out. */
-export const PRODUCTS = { unlock: 'com.feyidesigns.ereader.unlock', supporter: 'com.feyidesigns.ereader.supporter' } as const
+/* Unlock is a non-consumable. Owned purchases stay with the store account, so
+   restore works signed out. */
+export const PRODUCTS = { unlock: 'com.feyidesigns.ereader.unlock' } as const
 export type Product = keyof typeof PRODUCTS
 const OURS = Object.values(PRODUCTS) as string[]
 
